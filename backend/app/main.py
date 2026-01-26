@@ -140,7 +140,9 @@ from app.routers import (
     learning_router,
     progress_router,
     assessment_router,
-    tutor_router
+    tutor_router,
+    coaching_router,
+    research_router
 )
 
 # API v1 routers
@@ -151,6 +153,8 @@ app.include_router(learning_router)
 app.include_router(progress_router)
 app.include_router(assessment_router)
 app.include_router(tutor_router)
+app.include_router(coaching_router)
+app.include_router(research_router)
 
 
 if __name__ == "__main__":

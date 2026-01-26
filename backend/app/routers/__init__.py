@@ -6,6 +6,8 @@ from app.routers.learning_router import router as learning_router
 from app.routers.progress_router import router as progress_router
 from app.routers.assessment_router import router as assessment_router
 from app.routers.tutor_router import router as tutor_router
+from app.routers.coaching_router import router as coaching_router
+from app.routers.research_router import router as research_router
 
 __all__ = [
     "auth_router",
@@ -15,4 +17,6 @@ __all__ = [
     "progress_router",
     "assessment_router",
     "tutor_router",
+    "coaching_router",
+    "research_router",
 ]

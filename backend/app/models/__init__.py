@@ -4,6 +4,18 @@ from app.models.course import Course, Chapter, Section, CourseStatus, ContentTyp
 from app.models.enrollment import Enrollment, EnrollmentStatus
 from app.models.progress import ProgressRecord, LearningGoal, AIInteraction
 from app.models.assessment import Quiz, Question, QuizAttempt, QuizType, QuestionType, DifficultyLevel
+from app.models.coaching import (
+    CoachingGoal, GoalMilestone, GoalStatus, GoalPriority,
+    MentorProfile, MentorAssignment,
+    CoachingSession, SessionType, SessionStatus,
+    AICoachMessage
+)
+from app.models.research import (
+    ResearchProject, ProjectStatus,
+    ResearchDocument, DocumentType,
+    Citation, CitationStyle,
+    ResearchDraft, LiteratureComparison
+)
 
 __all__ = [
     # User
@@ -29,5 +41,25 @@ __all__ = [
     "QuizType",
     "QuestionType",
     "DifficultyLevel",
+    # Coaching
+    "CoachingGoal",
+    "GoalMilestone",
+    "GoalStatus",
+    "GoalPriority",
+    "MentorProfile",
+    "MentorAssignment",
+    "CoachingSession",
+    "SessionType",
+    "SessionStatus",
+    "AICoachMessage",
+    # Research
+    "ResearchProject",
+    "ProjectStatus",
+    "ResearchDocument",
+    "DocumentType",
+    "Citation",
+    "CitationStyle",
+    "ResearchDraft",
+    "LiteratureComparison",
 ]
 

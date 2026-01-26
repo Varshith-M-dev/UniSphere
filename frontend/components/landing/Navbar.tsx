@@ -30,16 +30,22 @@ export function Navbar() {
                         Learning
                     </Link>
                     <Link
+                        href="/coach"
+                        className="text-purple-400 no-underline hover:text-white transition-colors font-semibold"
+                    >
+                        AI Coach
+                    </Link>
+                    <Link
                         href="/solutions"
                         className="text-slate-300 no-underline hover:text-white transition-colors flex items-center gap-1"
                     >
                         Solutions <ChevronDown className="w-3 h-3" />
                     </Link>
-                    <Link href="/coaching" className="text-slate-300 no-underline hover:text-white transition-colors">
-                        For Coaching
-                    </Link>
-                    <Link href="/researchers" className="text-slate-300 no-underline hover:text-white transition-colors">
-                        For Researchers
+                    <Link
+                        href="/research"
+                        className="text-green-400 no-underline hover:text-white transition-colors font-semibold"
+                    >
+                        Research
                     </Link>
                     <Link href="/resources" className="text-slate-300 no-underline hover:text-white transition-colors">
                         Resources
