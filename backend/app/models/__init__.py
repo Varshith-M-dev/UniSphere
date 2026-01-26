@@ -16,6 +16,18 @@ from app.models.research import (
     Citation, CitationStyle,
     ResearchDraft, LiteratureComparison
 )
+from app.models.collaboration import (
+    CollaborationRoom, RoomType, RoomStatus,
+    RoomMessage, MessageType,
+    SharedDocument, DiscussionThread,
+    RoomInvitation, WhiteboardSession
+)
+from app.models.analytics import (
+    UserMetric, CourseMetric, ResearchMetric,
+    InstitutionalMetric, Report, Dashboard,
+    LearningStreak, MetricType, ReportType,
+    ReportFormat, TimeGranularity
+)
 
 __all__ = [
     # User
@@ -61,5 +73,27 @@ __all__ = [
     "CitationStyle",
     "ResearchDraft",
     "LiteratureComparison",
+    # Collaboration
+    "CollaborationRoom",
+    "RoomType",
+    "RoomStatus",
+    "RoomMessage",
+    "MessageType",
+    "SharedDocument",
+    "DiscussionThread",
+    "RoomInvitation",
+    "WhiteboardSession",
+    # Analytics
+    "UserMetric",
+    "CourseMetric",
+    "ResearchMetric",
+    "InstitutionalMetric",
+    "Report",
+    "Dashboard",
+    "LearningStreak",
+    "MetricType",
+    "ReportType",
+    "ReportFormat",
+    "TimeGranularity",
 ]
 

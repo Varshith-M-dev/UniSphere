@@ -47,8 +47,17 @@ export function Navbar() {
                     >
                         Research
                     </Link>
-                    <Link href="/resources" className="text-slate-300 no-underline hover:text-white transition-colors">
-                        Resources
+                    <Link
+                        href="/collaborate"
+                        className="text-yellow-400 no-underline hover:text-white transition-colors font-semibold"
+                    >
+                        Collaborate
+                    </Link>
+                    <Link
+                        href="/analytics"
+                        className="text-blue-400 no-underline hover:text-white transition-colors font-semibold"
+                    >
+                        Analytics
                     </Link>
                 </div>
 

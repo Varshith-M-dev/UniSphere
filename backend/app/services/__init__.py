@@ -8,6 +8,14 @@ from app.services.research_service import (
     ResearchService, DocumentService,
     LiteratureService, CitationService
 )
+from app.services.collaboration_service import (
+    RoomService, MessagingService,
+    DocumentSharingService, ThreadService,
+    InvitationService
+)
+from app.services.analytics_service import (
+    AnalyticsService, ReportingService, StreakService
+)
 
 __all__ = [
     "ProgressService",
@@ -20,4 +28,12 @@ __all__ = [
     "DocumentService",
     "LiteratureService",
     "CitationService",
+    "RoomService",
+    "MessagingService",
+    "DocumentSharingService",
+    "ThreadService",
+    "InvitationService",
+    "AnalyticsService",
+    "ReportingService",
+    "StreakService",
 ]
