@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Rocket, Play, Users, BookOpen, Award } from "lucide-react";
+import Image from "next/image";
 import { UniSphereModel } from "@/components/landing/UniSphereModel";
 
 export function HeroSection() {
+    const enableSpline = process.env.NEXT_PUBLIC_ENABLE_SPLINE === "true";
     return (
         <section className="relative min-h-screen pt-40 pb-20 px-6 overflow-hidden text-white">
             <div className="absolute inset-0 hero-bg" />
@@ -111,7 +113,18 @@ export function HeroSection() {
                             <div className="h-72 w-72 rounded-full bg-purple-600/30 blur-[110px]" />
                         </div>
                         <div className="relative md:pl-4">
-                            <UniSphereModel />
+                            {enableSpline ? (
+                                <UniSphereModel />
+                            ) : (
+                                <Image
+                                    src="/ai_network_illustration.png"
+                                    alt="AI Network Visualization"
+                                    width={650}
+                                    height={650}
+                                    className="w-full h-auto object-contain drop-shadow-2xl max-w-[560px] mx-auto"
+                                    priority
+                                />
+                            )}
                         </div>
                     </motion.div>
                 </div>

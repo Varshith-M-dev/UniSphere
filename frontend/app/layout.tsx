@@ -2,6 +2,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { DebugClientLogger } from "@/components/DebugClientLogger";
+import { AuthProvider } from "@/context/AuthContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,7 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={cn(inter.className, "min-h-screen bg-background font-sans antialiased overflow-x-hidden")}>
-        {children}
+        <AuthProvider>
+          <DebugClientLogger />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

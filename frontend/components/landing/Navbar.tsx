@@ -23,21 +23,27 @@ export function Navbar() {
 
                 {/* Desktop Navigation - ALWAYS VISIBLE ON DESKTOP */}
                 <div className="flex items-center gap-8 text-sm font-medium">
-                    <a
-                        href="#solutions"
+                    <Link
+                        href="/learning"
+                        className="text-cyan-400 no-underline hover:text-white transition-colors font-semibold"
+                    >
+                        Learning
+                    </Link>
+                    <Link
+                        href="/solutions"
                         className="text-slate-300 no-underline hover:text-white transition-colors flex items-center gap-1"
                     >
                         Solutions <ChevronDown className="w-3 h-3" />
-                    </a>
-                    <a href="#coaching" className="text-slate-300 no-underline hover:text-white transition-colors">
+                    </Link>
+                    <Link href="/coaching" className="text-slate-300 no-underline hover:text-white transition-colors">
                         For Coaching
-                    </a>
-                    <a href="#researchers" className="text-slate-300 no-underline hover:text-white transition-colors">
+                    </Link>
+                    <Link href="/researchers" className="text-slate-300 no-underline hover:text-white transition-colors">
                         For Researchers
-                    </a>
-                    <a href="#resources" className="text-slate-300 no-underline hover:text-white transition-colors">
+                    </Link>
+                    <Link href="/resources" className="text-slate-300 no-underline hover:text-white transition-colors">
                         Resources
-                    </a>
+                    </Link>
                 </div>
 
                 {/* CTA Button - PROMINENT GRADIENT BUTTON */}

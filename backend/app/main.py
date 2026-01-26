@@ -1,19 +1,158 @@
+"""
+UniSphere AI - Main FastAPI Application
 
-from fastapi import FastAPI
-from .ethics_agent import EthicsAgent
+AI-enabled academic platform for remote learning, coaching, and research
+"""
 
-app = FastAPI()
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+import json
+import time
+from pathlib import Path
+import requests
 
+from app.config import settings
+from app.database import engine, Base
+# Import all models for table creation
+from app.models import user, course, enrollment, progress, assessment
+
+# Initialize FastAPI app
+app = FastAPI(
+    title=settings.APP_NAME,
+    version=settings.APP_VERSION,
+    description="AI-enabled academic platform for remote learning, coaching, and research",
+)
+
+# CORS Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Create database tables (use Alembic migrations in production)
+@app.on_event("startup")
+async def startup():
+    """Initialize app on startup"""
+    # Create tables if they don't exist
+    Base.metadata.create_all(bind=engine)
+    print(f"[OK] {settings.APP_NAME} v{settings.APP_VERSION} started")
+    db_display = settings.DATABASE_URL.split('@')[-1] if '@' in settings.DATABASE_URL else settings.DATABASE_URL
+    print(f"[DB] Database: {db_display}")
+    print(f"[AI] Provider: {settings.AI_PROVIDER}")
+
+
+# Debug logging (from original implementation)
+_LOG_PATH = Path("C:/Users/hp/Desktop/re/UniSphere_Fullstack_Merged/.cursor/debug.log")
+_LOG_ENDPOINT = "http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92"
+
+
+def _log_event(message: str, data: dict, hypothesis_id: str) -> None:
+    """Log event for debugging"""
+    payload = {
+        "sessionId": "debug-session",
+        "runId": "phase-1",
+        "hypothesisId": hypothesis_id,
+        "location": "backend/app/main.py",
+        "message": message,
+        "data": data,
+        "timestamp": int(time.time() * 1000),
+    }
+    try:
+        _LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with _LOG_PATH.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload) + "\n")
+    except Exception:
+        pass
+    try:
+        requests.post(_LOG_ENDPOINT, json=payload, timeout=0.3)
+    except Exception:
+        pass
+
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    """Log all HTTP requests"""
+    _log_event(
+        "request start",
+        {"method": request.method, "path": request.url.path, "origin": request.headers.get("origin")},
+        "H-MAIN",
+    )
+    response = await call_next(request)
+    _log_event(
+        "request end",
+        {
+            "method": request.method,
+            "path": request.url.path,
+            "status": response.status_code,
+            "cors_origin": response.headers.get("access-control-allow-origin"),
+        },
+        "H-MAIN",
+    )
+    return response
+
+
+# Health check
+@app.get("/")
+async def root():
+    """Root endpoint - health check"""
+    return {
+        "app": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "running",
+        "ai_provider": settings.AI_PROVIDER,
+    }
+
+
+@app.get("/health")
+async def health_check():
+    """Detailed health check"""
+    return {
+        "status": "healthy",
+        "database": "connected",  # TODO: Actual DB health check
+        "ai": "configured" if settings.ANTHROPIC_API_KEY or settings.OPENAI_API_KEY else "not configured",
+    }
+
+
+# Legacy endpoints (from original implementation) - will be replaced
 @app.get("/student/progress")
 def student_progress():
+    """Legacy student progress endpoint"""
+    _log_event("student_progress called", {}, "H-LEGACY")
     return {"completion": 75, "course": "AI Fundamentals"}
+
 
 @app.get("/coach/flags")
 def coach_flags():
+    """Legacy coach flags endpoint"""
+    _log_event("coach_flags called", {}, "H-LEGACY")
     return {"pending": 3}
 
-@app.post("/ai/generate")
-def ai_generate(prompt: str):
-    agent = EthicsAgent()
-    agent.pre_check(prompt)
-    return {"response": "AI-generated answer"}
+
+# Import and include routers
+from app.routers import (
+    auth_router, 
+    ai_router, 
+    course_router,
+    learning_router,
+    progress_router,
+    assessment_router,
+    tutor_router
+)
+
+# API v1 routers
+app.include_router(auth_router)
+app.include_router(course_router)
+app.include_router(ai_router)
+app.include_router(learning_router)
+app.include_router(progress_router)
+app.include_router(assessment_router)
+app.include_router(tutor_router)
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
