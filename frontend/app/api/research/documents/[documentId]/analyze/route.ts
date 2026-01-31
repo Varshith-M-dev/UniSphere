@@ -1,0 +1,36 @@
+import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:8000";
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ documentId: string }> }
+) {
+  try {
+    const { documentId } = await params;
+    
+    const res = await fetch(
+      `${BACKEND_URL}/research/documents/${documentId}/analyze`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(request.headers.get("authorization") && {
+            Authorization: request.headers.get("authorization")!
+          })
+        }
+      }
+    );
+    
+    const data = await res.json();
+    return NextResponse.json(data, { status: res.status });
+  } catch (error) {
+    console.error("Analyze document proxy error:", error);
+    return NextResponse.json(
+      { error: "Failed to analyze document" },
+      { status: 500 }
+    );
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/dashboard/admin/page": "/dashboard/admin",
+  "/dashboard/coach/page": "/dashboard/coach",
+  "/dashboard/researcher/page": "/dashboard/researcher",
+  "/dashboard/student/page": "/dashboard/student",
+  "/dashboard/super-admin/page": "/dashboard/super-admin",
+  "/page": "/"
+}
