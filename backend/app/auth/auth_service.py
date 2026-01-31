@@ -1,4 +1,4 @@
-"""
+﻿"""
 Authentication service using FastAPI Users
 
 Provides JWT-based authentication with user management
@@ -16,7 +16,7 @@ from fastapi_users.db import SQLAlchemyUserDatabase
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.user import User
-from app.database import get_db
+from app.database import get_async_db
 from app.config import settings
 
 
@@ -46,7 +46,7 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
         # TODO: Send verification email
 
 
-async def get_user_db(session: AsyncSession = Depends(get_db)):
+async def get_user_db(session: AsyncSession = Depends(get_async_db)):
     """Get user database adapter"""
     yield SQLAlchemyUserDatabase(session, User)
 

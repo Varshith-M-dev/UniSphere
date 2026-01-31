@@ -129,29 +129,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setError(null);
         setLoading(true);
 
+        // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.tsx:signup',message:'signup called',data:{email:data.email,role:data.role},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H-D'})}).catch(()=>{});
+        // #endregion
+
         try {
+            const requestBody = {
+                email: data.email,
+                password: data.password,
+                first_name: data.first_name,
+                last_name: data.last_name,
+                role: data.role || 'student',
+            };
+            
+            // #region agent log
+            fetch('http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.tsx:signup',message:'sending request to backend',data:{url:'http://localhost:8000/auth/register',body:requestBody},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H-C'})}).catch(()=>{});
+            // #endregion
+            
             const response = await fetch('http://localhost:8000/auth/register', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({
-                    email: data.email,
-                    password: data.password,
-                    first_name: data.first_name,
-                    last_name: data.last_name,
-                    role: data.role || 'student',
-                }),
+                body: JSON.stringify(requestBody),
             });
+
+            // #region agent log
+            fetch('http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.tsx:signup',message:'response received',data:{status:response.status,ok:response.ok},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H-B'})}).catch(()=>{});
+            // #endregion
 
             if (!response.ok) {
                 const errorData = await response.json();
+                // #region agent log
+                fetch('http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.tsx:signup',message:'error response',data:{errorData},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H-A'})}).catch(()=>{});
+                // #endregion
                 throw new Error(errorData.detail || 'Registration failed');
             }
 
             // Auto-login after signup
             await login(data.email, data.password);
         } catch (err: any) {
+            // #region agent log
+            fetch('http://127.0.0.1:7242/ingest/6346271f-8bea-4356-8649-b024fea1fb92',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AuthContext.tsx:signup',message:'catch block error',data:{errorMessage:err.message,errorName:err.name,errorStack:err.stack?.substring(0,200)},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H-D'})}).catch(()=>{});
+            // #endregion
             setError(err.message);
             throw err;
         } finally {

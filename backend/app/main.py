@@ -76,17 +76,55 @@ def _log_event(message: str, data: dict, hypothesis_id: str) -> None:
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
     """Log all HTTP requests"""
+    path = request.url.path
+    method = request.method
+    origin = request.headers.get("origin")
+    
+    # Special logging for auth/register
+    if "/auth/register" in path:
+        _log_event(
+            "AUTH REGISTER REQUEST",
+            {"method": method, "path": path, "origin": origin, "content_type": request.headers.get("content-type")},
+            "H-A",
+        )
+    
+    # Log OPTIONS preflight requests (CORS check)
+    if method == "OPTIONS":
+        _log_event(
+            "CORS PREFLIGHT",
+            {"path": path, "origin": origin, "request_method": request.headers.get("access-control-request-method")},
+            "H-B",
+        )
+    
     _log_event(
         "request start",
-        {"method": request.method, "path": request.url.path, "origin": request.headers.get("origin")},
+        {"method": method, "path": path, "origin": origin},
         "H-MAIN",
     )
-    response = await call_next(request)
+    
+    try:
+        response = await call_next(request)
+    except Exception as e:
+        _log_event(
+            "REQUEST EXCEPTION",
+            {"method": method, "path": path, "error": str(e), "error_type": type(e).__name__},
+            "H-A",
+        )
+        raise
+    
+    # Log response for auth/register
+    if "/auth/register" in path:
+        _log_event(
+            "AUTH REGISTER RESPONSE",
+            {"status": response.status_code, "cors_origin": response.headers.get("access-control-allow-origin")},
+            "H-A",
+        )
+    
     _log_event(
         "request end",
         {
-            "method": request.method,
-            "path": request.url.path,
+            "method": method,
+            "path": path,
             "status": response.status_code,
             "cors_origin": response.headers.get("access-control-allow-origin"),
         },
